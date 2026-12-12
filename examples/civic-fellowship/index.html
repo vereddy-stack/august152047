@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QHC6N6QT0R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QHC6N6QT0R');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A State and a Foundation Place Fellows in District Offices | VBOS Worked Example</title>
+  <meta name="description" content="A worked example of VBOS: A state and a foundation place early-career fellows in district offices, with a nonprofit running selection and support. What a team might write down at each of the five stages." />
+  <link rel="canonical" href="https://august152047.in/examples/civic-fellowship" />
+
+  <!-- Open Graph / social share preview -->
+  <meta property="og:title" content="A State and a Foundation Place Fellows in District Offices | VBOS Worked Example" />
+  <meta property="og:description" content="Three partners share one programme, so who looks after what is written down at the start." />
+  <meta property="og:image" content="https://august152047.in/assets/og_image.png" />
+  <meta property="og:url" content="https://august152047.in/examples/civic-fellowship" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A State and a Foundation Place Fellows in District Offices | VBOS Worked Example" />
+  <meta name="twitter:description" content="Three partners share one programme, so who looks after what is written down at the start." />
+  <meta name="twitter:image" content="https://august152047.in/assets/og_image.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --saffron:   #E07B39;
+      --white:     #FAF8F4;
+      --ink:       #1A1410;
+      --stone:     #7A6F65;
+      --green:     #1A6B3C;
+      --navy:      #0F2952;
+      --teal:      #0A7E8C;
+    }
+
+    html, body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .tricolor {
+      width: 100%;
+      height: 4px;
+      display: flex;
+    }
+    .tricolor div { flex: 1; height: 4px; }
+    .tricolor .s { background: var(--saffron); }
+    .tricolor .w { background: var(--white); border-top: 1px solid #e8e3da; border-bottom: 1px solid #e8e3da; }
+    .tricolor .g { background: var(--green); }
+
+    nav.top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 2rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    nav.top a {
+      font-size: 0.85rem;
+      color: var(--stone);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    nav.top a:hover { color: var(--saffron); }
+    nav.top .home-link { font-weight: 500; }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 2rem 6rem;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 1rem;
+    }
+
+    h1.page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+      color: var(--ink);
+    }
+
+    p.subtitle {
+      font-size: 1.05rem;
+      color: var(--stone);
+      font-style: italic;
+      margin-bottom: 3rem;
+      max-width: 50ch;
+    }
+
+    h2.section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 4vw, 1.9rem);
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 3.5rem;
+      margin-bottom: 1.1rem;
+      line-height: 1.3;
+    }
+
+    section p {
+      font-size: 1.02rem;
+      margin-bottom: 1.1rem;
+      max-width: 62ch;
+    }
+
+    .not-box {
+      background: #F4F0E8;
+      border-left: 3px solid var(--saffron);
+      padding: 1.3rem 1.6rem;
+      margin: 1.5rem 0;
+    }
+    .not-box p:last-child { margin-bottom: 0; }
+
+    .prompt-box {
+      background: #FFFFFF;
+      border: 1px solid #d8d2c4;
+      border-radius: 4px;
+      padding: 1.3rem 1.6rem;
+      margin: 1.5rem 0;
+      font-family: 'Inter', monospace;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+    .prompt-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .copy-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: var(--teal);
+      background: #FFFFFF;
+      border: 1px solid var(--teal);
+      border-radius: 3px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .copy-btn:hover { background: var(--teal); color: #FFFFFF; }
+    .copy-btn.copied { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+
+    a.vbos-link {
+      color: var(--teal);
+      text-decoration: none;
+      border-bottom: 1px solid var(--teal);
+    }
+    a.vbos-link:hover { color: var(--saffron); border-color: var(--saffron); }
+
+    .pull-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--navy);
+      text-align: center;
+      line-height: 1.5;
+      max-width: 42ch;
+      margin: 2.4rem auto;
+      padding: 1.6rem 0;
+      border-top: 1px solid #e8e3da;
+      border-bottom: 1px solid #e8e3da;
+    }
+
+    .architecture-list {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+    .architecture-list li {
+      padding: 0.9rem 0;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .architecture-list li:last-child { border-bottom: none; }
+    .architecture-list b {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .stages-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.8rem 0;
+      font-size: 0.92rem;
+    }
+    .stages-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stone);
+      padding: 0.5rem 0.8rem 0.5rem 0;
+      border-bottom: 2px solid var(--teal);
+    }
+    .stages-table td {
+      padding: 0.9rem 0.8rem 0.9rem 0;
+      border-bottom: 1px solid #e8e3da;
+      vertical-align: top;
+    }
+    .stages-table td.stage-name {
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      width: 42%;
+    }
+    .stages-table tr:last-child td { border-bottom: none; }
+
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem 0;
+      font-size: 0.88rem;
+    }
+    .score-table th {
+      text-align: left;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stone);
+      padding: 0.5rem 0.6rem;
+      border-bottom: 2px solid var(--teal);
+    }
+    .score-table th.score-col { text-align: center; width: 90px; }
+    .score-table td {
+      padding: 0.7rem 0.6rem;
+      border-bottom: 1px solid #e8e3da;
+      vertical-align: top;
+    }
+    .score-table td.score-col {
+      text-align: center;
+      white-space: nowrap;
+      color: var(--stone);
+      font-variant-numeric: tabular-nums;
+    }
+    .score-table tr:last-child td { border-bottom: none; }
+    .score-table tr.stage-total td {
+      font-weight: 600;
+      color: var(--navy);
+      background: #F4F0E8;
+      border-bottom: none;
+    }
+
+    .diagram-wrap {
+      margin: 2.2rem 0;
+      text-align: center;
+    }
+    .diagram-wrap img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+    }
+    .diagram-caption {
+      font-size: 0.8rem;
+      color: var(--stone);
+      font-style: italic;
+      margin-top: 0.6rem;
+    }
+
+    .principle {
+      margin: 1.6rem 0;
+    }
+    .principle h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+    .principle p {
+      color: var(--stone);
+      font-size: 0.98rem;
+      margin-bottom: 0;
+    }
+
+    .invitation-block {
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid #e8e3da;
+      text-align: center;
+    }
+    .invitation-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    .invitation-chalo {
+      font-size: 1rem;
+      color: var(--saffron);
+      margin-bottom: 1.6rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--stone);
+      letter-spacing: 0.04em;
+      padding: 2rem 1rem;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 600px) {
+      main { padding: 1.5rem 1.3rem 4rem; }
+      nav.top { padding: 1.2rem 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tricolor"><div class="s"></div><div class="w"></div><div class="g"></div></div>
+
+  <nav class="top">
+    <a href="/examples" class="home-link">← All Examples</a>
+    <a href="/vbos">VBOS →</a>
+  </nav>
+
+  <main>
+    <p class="eyebrow">Worked Example 7 · State and partner</p>
+    <h1 class="page-title">A State and a Foundation Place Fellows in District Offices</h1>
+    <p class="subtitle" style="font-style: normal; font-weight: 600; color: var(--navy); font-size: 1.15rem; margin-bottom: 0.9rem;">Three partners share one programme, so who looks after what is written down at the start.</p>
+
+    <section>
+      <div class="not-box">
+        <p><b style="font-weight:600; color:var(--navy);">About this example.</b> It is hypothetical, and the figures are placeholders. It is an illustration, not a standard: every team chooses its own problem, its own measures and its own figures. If you have a question, or would like to talk through how it would apply to a programme you run, please <a href="/contact" class="vbos-link">reach out to the Design Cell</a>. You can also see <a href="/examples" class="vbos-link">all the examples</a>.</p>
+      </div>
+
+      <p><b style="font-weight:600; color:var(--navy);">The programme.</b> In this example, a state government and a philanthropic foundation have agreed to place early-career fellows in district offices for two years each, to help districts run the state's priority programmes better. Districts are stretched, and the last steps of a programme, such as getting a scheme from sanction to the village, are where it often slips.</p>
+      <p><b style="font-weight:600; color:var(--navy);">The decision.</b> A four-year fellowship in two cohorts of 30 fellows, placed in 8 districts first. The budget is ₹40 crore: the foundation provides ₹30 crore and the state ₹10 crore, with the state's share rising each year.</p>
+      <p><b style="font-weight:600; color:var(--navy);">Who runs it.</b> Three parties share the programme. The state's planning department hosts the fellows in the collectors' offices. A nonprofit selects, trains and supports the fellows. The foundation funds the fellowship. A steering group of the three meets every quarter.</p>
+
+      <p>What follows is what the team might write down at each stage, before money is spent.</p>
+
+      <h3 style="font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-top: 1.8rem; margin-bottom: 0.6rem;">1. Problem Definition: <i style="color:var(--stone); font-weight:400;">Are we solving the right problem?</i></h3>
+      <p>The gap is that priority programmes slip in districts for want of people with time to push them through, and that earlier fellowships left little behind once the fellows left. The team writes down two aims: districts that run their priority programmes better, and fellows who gain experience of government and stay in it. Each aim gets its own early signs and its own officer in charge. Today's reading comes from the districts: the share of priority programme targets met on time and how long items stay stuck, with some comparison districts that will not have fellows. A short note records what happened to the work of earlier fellows once they left.</p>
+
+      <h3 style="font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-top: 1.8rem; margin-bottom: 0.6rem;">2. Metric Design &amp; Accountability: <i style="color:var(--stone); font-weight:400;">How will we know whether we're succeeding?</i></h3>
+      <p>Three outcome measures, each with an officer in charge and a level the team sets in advance:</p>
+      <ul class="architecture-list">
+        <li><b>Programmes on time.</b> The share of a district's priority programme targets met on time, in districts with fellows and in comparison districts, read once a year.</li>
+        <li><b>Practices that stay.</b> Whether the district team is still using what the fellow set up, a year after the fellow has left.</li>
+        <li><b>Fellows who stay.</b> Fellows still working in government or in a related role two years after finishing. This is the second aim.</li>
+      </ul>
+
+      <p>Fellows placed, trainings held and reports written are outputs. The outcome measures take years, so the team writes down early signs, looked at every quarter and able to fail: whether the collector's office gives the fellow a real piece of work in the first 60 days, whether stuck items are cleared on the schedule the district set, and whether district staff ask for the fellow's methods. A short survey of fellows and host officers (<i>Was the work real? Would you host another fellow?</i>) adds satisfaction, paired with whether the host office actually gave the fellow work. The foundation's own satisfaction with the programme is not counted as an early sign, since it says little about the districts.</p>
+      <p>One officer in the planning department is in charge of the programme. The nonprofit's director is in charge of selection and support, each collector is in charge of the host office, and the foundation's role is to fund the programme and to look at the results with the group. This is written on one page.</p>
+
+      <h3 style="font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-top: 1.8rem; margin-bottom: 0.6rem;">3. Evidence Before Scale: <i style="color:var(--stone); font-weight:400;">What does the evidence tell us before we expand?</i></h3>
+      <p>The first cohort of 30 fellows, in 8 districts, is the evidence phase for 18 months. The criteria for the second cohort and for more districts are written down in advance: host offices gave fellows real work, and the districts' programme targets are moving compared with the others. The three partners review them together with the leadership before the second cohort is selected. A handover test is also written down at the start: the state's share of the cost rises each year, and by the fourth year a district that wants a fellow pays for the fellow from its own budget.</p>
+
+      <h3 style="font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-top: 1.8rem; margin-bottom: 0.6rem;">4. In-Flight Learning at Scale: <i style="color:var(--stone); font-weight:400;">What are we learning while implementation is underway?</i></h3>
+      <p>The steering group looks at the early signs every quarter. "Look again" is written down in advance: a fellow without real work for more than two months, a fellow leaving early, or items still stuck in a district past the set days. Changes to selection, to the tasks given to fellows or to the host rules happen only through a recorded decision. The readings go to fellows and collectors as well as to the steering group.</p>
+
+      <h3 style="font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-top: 1.8rem; margin-bottom: 0.6rem;">5. Institutional Memory: <i style="color:var(--stone); font-weight:400;">What survives after the programme, and its leaders, change?</i></h3>
+      <p>Fellows leave, so the lessons must not. At the end of each fellowship, the fellow writes a short handover note in a set format: what was set up, what still depends on the fellow, and who in the district will keep it going. Practices are written into the district's own working manuals, so they run without the fellow. After each cohort, the nonprofit writes a lessons note. The notes are kept in the planning department with one officer responsible, and are read by whoever designs the next cohort.</p>
+
+      <div class="not-box">
+        <p><b style="font-weight:600; color:var(--navy);">What this plan does and does not say.</b> It does not say the fellowship will work. It shows that the three partners will know early whether districts are getting stronger, and that what the fellows build will stay after they leave.</p>
+      </div>
+
+      <p style="margin-top:2rem;"><a href="/examples/district-health" class="vbos-link">← Previous example</a> &nbsp;&nbsp; <a href="/examples" class="vbos-link">All examples</a> &nbsp;&nbsp; <a href="/examples/university-research-grants" class="vbos-link">Next example →</a></p>
+    </section>
+  </main>
+
+  <footer>august152047.in · चलो August 15, 2047 ™ · august152047 ™ · <a href="/contact" style="color:inherit;text-decoration:none;">Contact</a></footer>
+</body>
+</html>
