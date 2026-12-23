@@ -260,6 +260,9 @@
     .gaps li { font-size: 0.95rem; margin-bottom: 0.4rem; max-width: 62ch; }
     .gaps .stage-label { font-weight: 600; color: var(--navy); margin-top: 0.9rem; font-size: 0.92rem; }
     .fine { font-size: 0.95rem !important; color: var(--stone); }
+    .overall { margin-top: 1.8rem; max-width: 62ch; }
+    .overall label { display: block; font-size: 0.95rem; font-weight: 500; color: var(--navy); margin-bottom: 0.5rem; }
+    .overall textarea { min-height: 7rem; resize: vertical; }
     .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
     .btn {
       font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 600; cursor: pointer;
@@ -357,6 +360,10 @@
       <div class="total-line" id="total"></div>
       <div class="gaps" id="gaps"></div>
       <p class="fine">This is a starting point for a team conversation. It does not predict how a programme will perform, and we are deliberately not saying yet what counts as a good score, since that is what pilots are for. The total is most useful for comparing a plan with itself over time. It reflects what you could show for each question today, and something not yet written down may still exist in practice.</p>
+      <div class="overall">
+        <label for="overallNotes">Overall notes (optional): describe your overall findings, takeaways or next steps.</label>
+        <textarea id="overallNotes" rows="5" maxlength="1000"></textarea>
+      </div>
       <div class="actions">
         <button type="button" class="btn" id="printBtn">Print or save as PDF</button>
         <button type="button" class="btn secondary" id="resetBtn">Start again</button>
@@ -402,6 +409,7 @@
     var $progress = document.getElementById('progress');
     var $mode = document.getElementById('mode');
     var $plan = document.getElementById('planName');
+    var $overall = document.getElementById('overallNotes');
     var $strip = document.getElementById('strip');
     var $chips = document.getElementById('chips');
     var chipEls = [];
@@ -625,6 +633,10 @@
       root.appendChild(t);
       root.appendChild(el('p', { text: gateText(c) }));
       root.appendChild(el('div', { class: 'total-line', text: totalText(c) }));
+      if ($overall.value.trim()) {
+        root.appendChild(el('h2', { text: 'Overall notes' }));
+        root.appendChild(el('p', { style: 'white-space:pre-wrap;', text: $overall.value.trim() }));
+      }
 
       stages.forEach(function (s, si) {
         var block = el('div', { class: 'stage-block' });
@@ -646,9 +658,10 @@
 
     $mode.addEventListener('change', function () { updateModeNotes(); updatePrintOnly(); });
     $plan.addEventListener('input', updatePrintOnly);
+    $overall.addEventListener('input', updatePrintOnly);
     document.getElementById('printBtn').addEventListener('click', function () { updatePrintOnly(); window.print(); });
     document.getElementById('resetBtn').addEventListener('click', function () {
-      if (window.confirm('Clear all answers and notes on this page?')) { $plan.value = ''; render(); window.scrollTo(0, 0); }
+      if (window.confirm('Clear all answers and notes on this page?')) { $plan.value = ''; $overall.value = ''; render(); window.scrollTo(0, 0); }
     });
 
     fetch(QUESTIONS_URL, { cache: 'no-cache' })
