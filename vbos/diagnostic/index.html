@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QHC6N6QT0R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QHC6N6QT0R');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VBOS Diagnostic Worksheet: Score Your Own Plan</title>
+  <meta name="description" content="A worksheet for a team to go through the five VBOS stages and 25 questions for its own plan, see the stage profile first, and print a summary. Nothing you enter is saved or sent anywhere." />
+  <link rel="canonical" href="https://august152047.in/vbos/diagnostic" />
+
+  <!-- Open Graph / social share preview -->
+  <meta property="og:title" content="VBOS Diagnostic Worksheet" />
+  <meta property="og:description" content="Go through the five stages and 25 questions for your own plan, and print a summary." />
+  <meta property="og:image" content="https://august152047.in/assets/og_image.png" />
+  <meta property="og:url" content="https://august152047.in/vbos/diagnostic" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VBOS Diagnostic Worksheet" />
+  <meta name="twitter:description" content="Go through the five stages and 25 questions for your own plan, and print a summary." />
+  <meta name="twitter:image" content="https://august152047.in/assets/og_image.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --saffron:   #E07B39;
+      --white:     #FAF8F4;
+      --ink:       #1A1410;
+      --stone:     #7A6F65;
+      --green:     #1A6B3C;
+      --navy:      #0F2952;
+      --teal:      #0A7E8C;
+    }
+
+    html, body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .tricolor {
+      width: 100%;
+      height: 4px;
+      display: flex;
+    }
+    .tricolor div { flex: 1; height: 4px; }
+    .tricolor .s { background: var(--saffron); }
+    .tricolor .w { background: var(--white); border-top: 1px solid #e8e3da; border-bottom: 1px solid #e8e3da; }
+    .tricolor .g { background: var(--green); }
+
+    nav.top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 2rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    nav.top a {
+      font-size: 0.85rem;
+      color: var(--stone);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    nav.top a:hover { color: var(--saffron); }
+    nav.top .home-link { font-weight: 500; }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 2rem 6rem;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 1rem;
+    }
+
+    h1.page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+      color: var(--ink);
+    }
+
+    p.subtitle {
+      font-size: 1.05rem;
+      color: var(--stone);
+      font-style: italic;
+      margin-bottom: 3rem;
+      max-width: 50ch;
+    }
+
+    h2.section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 4vw, 1.9rem);
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 3.5rem;
+      margin-bottom: 1.1rem;
+      line-height: 1.3;
+    }
+
+    section p {
+      font-size: 1.02rem;
+      margin-bottom: 1.1rem;
+      max-width: 62ch;
+    }
+
+    .not-box {
+      background: #F4F0E8;
+      border-left: 3px solid var(--saffron);
+      padding: 1.3rem 1.6rem;
+      margin: 1.5rem 0;
+    }
+    .not-box p:last-child { margin-bottom: 0; }
+
+    .prompt-box {
+      background: #FFFFFF;
+      border: 1px solid #d8d2c4;
+      border-radius: 4px;
+      padding: 1.3rem 1.6rem;
+      margin: 1.5rem 0;
+      font-family: 'Inter', monospace;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+    .prompt-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .copy-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: var(--teal);
+      background: #FFFFFF;
+      border: 1px solid var(--teal);
+      border-radius: 3px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .copy-btn:hover { background: var(--teal); color: #FFFFFF; }
+    .copy-btn.copied { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+
+    a.vbos-link {
+      color: var(--teal);
+      text-decoration: none;
+      border-bottom: 1px solid var(--teal);
+    }
+    a.vbos-link:hover { color: var(--saffron); border-color: var(--saffron); }
+
+    .pull-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--navy);
+      text-align: center;
+      line-height: 1.5;
+      max-width: 42ch;
+      margin: 2.4rem auto;
+      padding: 1.6rem 0;
+      border-top: 1px solid #e8e3da;
+      border-bottom: 1px solid #e8e3da;
+    }
+
+    .setup { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.4rem; margin: 1.4rem 0 0.4rem; max-width: 62ch; }
+    .setup label { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.35rem; }
+    .setup input, .setup select, textarea {
+      width: 100%; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 400; color: var(--ink);
+      background: #FFFFFF; border: 1px solid #d8d2c4; border-radius: 4px; padding: 0.55rem 0.7rem;
+    }
+    .setup input:focus, .setup select:focus, textarea:focus, .btn:focus-visible, summary:focus-visible, .opt input:focus-visible {
+      outline: 2px solid var(--teal); outline-offset: 2px;
+    }
+    .progress { font-size: 0.85rem; color: var(--stone); margin: 0.6rem 0 0; }
+
+    .loading, .load-error { font-size: 1rem; color: var(--stone); font-style: italic; margin: 2rem 0; }
+
+    .stage { margin-top: 0.5rem; }
+    .stage p.stage-q { font-style: italic; color: var(--stone); margin-top: -0.6rem; margin-bottom: 0.8rem; }
+    details.stage-help { margin: 0 0 0.8rem; max-width: 62ch; }
+    details.stage-help summary, details.note summary { cursor: pointer; font-size: 0.85rem; color: var(--teal); }
+    details.stage-help p { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    p.mode-note { font-size: 0.92rem !important; color: var(--navy); background: #F4F0E8; border-left: 3px solid var(--teal); padding: 0.6rem 1rem; max-width: 62ch; margin-bottom: 1rem !important; }
+
+    ol.qlist { list-style: none; margin: 0.5rem 0 0; counter-reset: q; }
+    ol.qlist > li { counter-increment: q; padding: 1.1rem 0; border-bottom: 1px solid #e8e3da; }
+    ol.qlist > li:last-child { border-bottom: none; }
+    fieldset { border: none; min-width: 0; }
+    legend { font-size: 1.02rem; font-weight: 400; color: var(--ink); max-width: 62ch; padding: 0; margin-bottom: 0.6rem; }
+    legend::before { content: counter(q) ". "; color: var(--stone); }
+    .opts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
+    .opt { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.92rem; font-weight: 400; cursor: pointer; }
+    .opt input { accent-color: var(--teal); width: 1.05rem; height: 1.05rem; }
+    .opt b { color: var(--navy); font-weight: 600; }
+    details.note { margin-top: 0.6rem; }
+    details.note textarea { margin-top: 0.5rem; min-height: 3.4rem; resize: vertical; max-width: 62ch; }
+
+    #results { margin-top: 3rem; border-top: 2px solid var(--navy); padding-top: 0.5rem; }
+    .profile-row { display: grid; grid-template-columns: 1fr 9rem; gap: 0.3rem 1rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid #e8e3da; }
+    .profile-row .pname { font-weight: 500; }
+    .profile-row .pname small { font-weight: 300; color: var(--stone); margin-left: 0.4rem; }
+    .profile-row .pscore { text-align: right; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .bar { grid-column: 1 / -1; height: 8px; background: #e8e3da; border-radius: 4px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: var(--teal); }
+    .gate { margin: 1.2rem 0; }
+    .total-line { text-align: center; font-weight: 600; font-size: 1.1rem; color: var(--navy); background: #F4F0E8; padding: 0.9rem; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); margin: 1.4rem 0; }
+    .total-line span { font-weight: 400; font-size: 0.85rem; color: var(--stone); }
+    .gaps { margin-bottom: 1.2rem; }
+    .gaps h3, .small-h { font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--navy); margin: 1.6rem 0 0.6rem; }
+    .gaps ul { margin: 0.4rem 0 0 1.2rem; }
+    .gaps li { font-size: 0.95rem; margin-bottom: 0.4rem; max-width: 62ch; }
+    .gaps .stage-label { font-weight: 600; color: var(--navy); margin-top: 0.9rem; font-size: 0.92rem; }
+    .fine { font-size: 0.95rem !important; color: var(--stone); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
+    .btn {
+      font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      color: #FFFFFF; background: var(--teal); border: 1px solid var(--teal); border-radius: 3px; padding: 0.6rem 1.2rem;
+    }
+    .btn:hover { background: var(--navy); border-color: var(--navy); }
+    .btn.secondary { color: var(--teal); background: #FFFFFF; }
+    .btn.secondary:hover { color: #FFFFFF; background: var(--teal); }
+
+    #printReport { display: none; }
+
+    @media (max-width: 560px) {
+      .setup { grid-template-columns: 1fr; }
+      .profile-row { grid-template-columns: 1fr 6rem; }
+    }
+
+    @media print {
+      @page { margin: 16mm; }
+      .tricolor, nav.top, footer, #intro, #setup, #stages, #results, noscript, main > .eyebrow, main > h1.page-title, main > p.subtitle { display: none !important; }
+      html, body { background: #FFFFFF; font-size: 10.5pt; line-height: 1.45; }
+      main { padding: 0; max-width: none; }
+      #printReport { display: block; }
+      #printReport .eyebrow { margin-bottom: 0.3rem; }
+      #printReport h1 { font-family: 'Cormorant Garamond', serif; font-size: 22pt; font-weight: 600; margin-bottom: 0.4rem; }
+      #printReport .meta { color: var(--stone); font-size: 10pt; margin-bottom: 0.8rem; }
+      #printReport h2 { font-family: 'Cormorant Garamond', serif; font-size: 14pt; font-weight: 600; color: var(--navy); margin: 1rem 0 0.4rem; }
+      #printReport table { width: 100%; border-collapse: collapse; margin-bottom: 0.6rem; }
+      #printReport th, #printReport td { text-align: left; vertical-align: top; border-bottom: 1px solid #cfc7b8; padding: 0.25rem 0.4rem; font-size: 9.5pt; }
+      #printReport th { color: var(--teal); font-size: 8.5pt; letter-spacing: 0.06em; text-transform: uppercase; }
+      #printReport td.sc, #printReport th.sc { width: 3.2rem; text-align: center; font-weight: 600; }
+      #printReport tr { page-break-inside: avoid; }
+      #printReport h2, #printReport .stage-block { page-break-after: avoid; }
+      #printReport p { font-size: 10pt; margin-bottom: 0.4rem; max-width: none; }
+      #printReport .total-line { font-size: 12pt; padding: 0.5rem; margin: 0.8rem 0; }
+      #printReport .foot { color: var(--stone); font-size: 9pt; margin-top: 1rem; border-top: 1px solid #cfc7b8; padding-top: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tricolor"><div class="s"></div><div class="w"></div><div class="g"></div></div>
+
+  <nav class="top">
+    <a href="/vbos" class="home-link">← The VBOS Framework</a>
+    <a href="/examples">Examples →</a>
+  </nav>
+
+  <main>
+    <p class="eyebrow">VBOS Diagnostic Worksheet</p>
+    <h1 class="page-title">Score Your Own Plan</h1>
+    <p class="subtitle" style="font-style: normal; font-weight: 600; color: var(--navy); font-size: 1.15rem; margin-bottom: 0.9rem;">Five stages, 25 questions, a printable summary.</p>
+    <p class="subtitle">A worksheet for a team to go through the VBOS stages for a plan, scheme or programme it knows well. You see the stage profile first, then the diagnostic score, and you can print a summary for a team discussion.</p>
+
+    <section id="intro">
+      <div class="not-box">
+        <p><b>Before you start.</b></p>
+        <p><b>Your answers stay on this page.</b> Nothing you type is saved or sent anywhere. When you close or refresh the page it is gone, so print or save the summary as a PDF before you leave.</p>
+        <p><b>How to score.</b> Give each question <b>0</b> (not addressed), <b>1</b> (partly addressed: something exists but is incomplete or informal) or <b>2</b> (fully addressed: clearly and specifically). A note beside each question is optional, but it helps to write down what shows it.</p>
+        <p><b>Before launch and at review.</b> Before launch, Stages 3, 4 and 5 are scored on the design and the commitment written down, not on completed activity. At a review, score what has actually been done. The worksheet is meant to be used more than once.</p>
+        <p><b>Try it with more than one person.</b> If two or three people fill it in separately and then compare, the differences are the useful part of the conversation. See <a href="/vbos" class="vbos-link">the VBOS page</a> for how to use it as a training exercise.</p>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="setup">
+        <div>
+          <label for="planName">Plan or programme</label>
+          <input id="planName" type="text" autocomplete="off" maxlength="120" placeholder="Name it as you like" />
+        </div>
+        <div>
+          <label for="mode">When are you using it?</label>
+          <select id="mode">
+            <option value="before">Before launch</option>
+            <option value="review">At a review</option>
+            <option value="running">Programme already running (mid-course)</option>
+          </select>
+        </div>
+      </div>
+      <p class="progress" id="progress" aria-live="polite"></p>
+    </section>
+
+    <noscript><p class="load-error">This worksheet needs JavaScript. You can read the stages and questions on <a href="/vbos" class="vbos-link">the VBOS page</a>.</p></noscript>
+
+    <div id="stages"><p class="loading">Loading the questions from the VBOS page&hellip;</p></div>
+
+    <section id="results" hidden>
+      <h2 class="section-title">Your Stage Profile</h2>
+      <p class="fine" style="margin-bottom:0.6rem;">Read the profile before the total. Stages 1 and 2 work as gates: a strong total cannot make up for a weak foundation there.</p>
+      <div id="profile"></div>
+      <div class="gate" id="gate"></div>
+      <div class="total-line" id="total"></div>
+      <div class="gaps" id="gaps"></div>
+      <p class="fine">This is a starting point for a team conversation. It does not predict how a programme will perform, and we are deliberately not saying yet what counts as a good score, since that is what pilots are for. The total is most useful for comparing a plan with itself over time. It reflects what you could show for each question today, and something not yet written down may still exist in practice.</p>
+      <div class="actions">
+        <button type="button" class="btn" id="printBtn">Print or save as PDF</button>
+        <button type="button" class="btn secondary" id="resetBtn">Start again</button>
+      </div>
+    </section>
+
+    <section id="printReport" aria-hidden="true"></section>
+  </main>
+  <footer>august152047.in &middot; &#2330;&#2354;&#2379; August 15, 2047 &trade; &middot; august152047 &trade; &middot; <a href="/contact" style="color:inherit;text-decoration:none;">Contact</a></footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var QUESTIONS_URL = '/vbos/';
+    var OPTIONS = [
+      { v: 0, label: 'Not addressed' },
+      { v: 1, label: 'Partly addressed' },
+      { v: 2, label: 'Fully addressed' }
+    ];
+    var MODE_NOTES = {
+      before: {
+        early: 'Before launch: these should be fully in place, with the problem defined, the measures set, and an officer in charge assigned for each.',
+        late: 'Before launch: score the design and the commitment you have written down, not completed activity.'
+      },
+      review: {
+        early: 'At a review: score what is in place now.',
+        late: 'At a review: score what has actually been done, as well as what is committed.'
+      },
+      running: {
+        early: 'Mid-course check: score what is written down now, and note what can still be put in place before the next expansion decision.',
+        late: 'Mid-course check: these stages are often where a running programme has the most room to strengthen, because they concern what happens next.'
+      }
+    };
+    var MODE_LABELS = { before: 'Before launch', review: 'At a review', running: 'Programme already running (mid-course)' };
+
+    var stages = [];
+    var answers = [];
+    var notes = [];
+
+    var $stages = document.getElementById('stages');
+    var $results = document.getElementById('results');
+    var $progress = document.getElementById('progress');
+    var $mode = document.getElementById('mode');
+    var $plan = document.getElementById('planName');
+
+    function el(tag, attrs, kids) {
+      var n = document.createElement(tag);
+      if (attrs) Object.keys(attrs).forEach(function (k) {
+        if (k === 'text') n.textContent = attrs[k];
+        else if (k === 'class') n.className = attrs[k];
+        else n.setAttribute(k, attrs[k]);
+      });
+      (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+      return n;
+    }
+
+    function showError() {
+      $stages.textContent = '';
+      var p = el('p', { class: 'load-error' });
+      p.appendChild(document.createTextNode('The questions could not be loaded just now. You can read all five stages and the 25 questions on '));
+      p.appendChild(el('a', { href: '/vbos', class: 'vbos-link', text: 'the VBOS page' }));
+      p.appendChild(document.createTextNode(', and try this page again later.'));
+      $stages.appendChild(p);
+    }
+
+    // The questions have one home: the VBOS page. Read them from there.
+    function parseStages(html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var tables = Array.prototype.slice.call(doc.querySelectorAll('table.score-table'));
+      var out = tables.map(function (t) {
+        var h = t.previousElementSibling, paras = [];
+        while (h && h.tagName !== 'H3') {
+          if (h.tagName === 'P') paras.unshift(h.textContent.replace(/\s+/g, ' ').trim());
+          h = h.previousElementSibling;
+        }
+        if (!h) return null;
+        var i = h.querySelector('i');
+        var tagline = i ? i.textContent.trim() : '';
+        var title = h.textContent.replace(tagline, '').replace(/\s+/g, ' ').trim().replace(/:\s*$/, '');
+        var qs = [];
+        Array.prototype.forEach.call(t.querySelectorAll('tr'), function (tr) {
+          if (tr.classList.contains('stage-total') || !tr.querySelector('td')) return;
+          qs.push(tr.querySelector('td').textContent.replace(/\s+/g, ' ').trim());
+        });
+        return { title: title, tagline: tagline, desc: paras[0] || '', questions: qs };
+      });
+      if (out.length !== 5 || out.some(function (s) { return !s || s.questions.length !== 5; })) return null;
+      return out;
+    }
+
+    function render() {
+      answers = stages.map(function () { return [null, null, null, null, null]; });
+      notes = stages.map(function () { return ['', '', '', '', '']; });
+      $stages.textContent = '';
+      stages.forEach(function (s, si) {
+        var sec = el('section', { class: 'stage', id: 'stage-' + (si + 1) });
+        sec.appendChild(el('h2', { class: 'section-title', text: s.title }));
+        if (s.tagline) sec.appendChild(el('p', { class: 'stage-q', text: s.tagline }));
+        if (s.desc) {
+          var det = el('details', { class: 'stage-help' }, [el('summary', { text: 'What this stage looks for' }), el('p', { text: s.desc })]);
+          sec.appendChild(det);
+        }
+        sec.appendChild(el('p', { class: 'mode-note', 'data-stage': String(si) }));
+        var ol = el('ol', { class: 'qlist' });
+        s.questions.forEach(function (q, qi) {
+          var fs = el('fieldset', null, [el('legend', { text: q })]);
+          var opts = el('div', { class: 'opts' });
+          OPTIONS.forEach(function (o) {
+            var inp = el('input', { type: 'radio', name: 'q-' + si + '-' + qi, value: String(o.v) });
+            inp.addEventListener('change', function () { answers[si][qi] = o.v; update(); });
+            opts.appendChild(el('label', { class: 'opt' }, [inp, el('span', null, [el('b', { text: String(o.v) }), ' ' + o.label])]));
+          });
+          fs.appendChild(opts);
+          var ta = el('textarea', { rows: '2', maxlength: '600', 'aria-label': 'Note for question ' + (qi + 1) + ' of ' + s.title, placeholder: 'What document or practice shows this?' });
+          ta.addEventListener('input', function () { notes[si][qi] = ta.value; updatePrintOnly(); });
+          fs.appendChild(el('details', { class: 'note' }, [el('summary', { text: 'Add a note (optional)' }), ta]));
+          ol.appendChild(el('li', null, [fs]));
+        });
+        sec.appendChild(ol);
+        $stages.appendChild(sec);
+      });
+      $results.hidden = false;
+      updateModeNotes();
+      update();
+    }
+
+    function updateModeNotes() {
+      var m = MODE_NOTES[$mode.value];
+      Array.prototype.forEach.call(document.querySelectorAll('p.mode-note'), function (p) {
+        var si = parseInt(p.getAttribute('data-stage'), 10);
+        p.textContent = si < 2 ? m.early : m.late;
+      });
+    }
+
+    function compute() {
+      var per = stages.map(function (s, si) {
+        var sum = 0, n = 0;
+        answers[si].forEach(function (a) { if (a !== null) { sum += a; n++; } });
+        return { score: sum, answered: n };
+      });
+      var answeredAll = per.reduce(function (t, p) { return t + p.answered; }, 0);
+      var total = per.reduce(function (t, p) { return t + p.score; }, 0);
+      var gateAnswered = per[0].answered + per[1].answered;
+      var gateComplete = gateAnswered === 10 && per[0].score === 10 && per[1].score === 10;
+      return { per: per, answeredAll: answeredAll, total: total, gateAnswered: gateAnswered, gateComplete: gateComplete };
+    }
+
+    function gateText(c) {
+      if (c.gateAnswered < 10) return 'Answer all ten questions in Stages 1 and 2 to see whether they look complete.';
+      if (c.gateComplete) return 'Stages 1 and 2 look complete.';
+      return 'Stages 1 and 2 are still being worked through. They are the foundation, so they are where to begin.';
+    }
+
+    function totalText(c) {
+      if (c.answeredAll < 25) return 'Diagnostic score: answer all 25 questions to see the total (' + c.answeredAll + ' of 25 answered)';
+      return 'Diagnostic score: ' + c.total + ' / 50';
+    }
+
+    function gapsList() {
+      var out = [];
+      stages.forEach(function (s, si) {
+        var items = [];
+        s.questions.forEach(function (q, qi) {
+          if (answers[si][qi] !== null && answers[si][qi] < 2) items.push({ q: q, v: answers[si][qi], note: notes[si][qi] });
+        });
+        if (items.length) out.push({ title: s.title, items: items });
+      });
+      return out;
+    }
+
+    function update() {
+      var c = compute();
+      $progress.textContent = c.answeredAll + ' of 25 questions answered';
+
+      var prof = document.getElementById('profile');
+      prof.textContent = '';
+      stages.forEach(function (s, si) {
+        var p = c.per[si];
+        var row = el('div', { class: 'profile-row' }, [
+          el('div', { class: 'pname' }, [s.title.replace(/^\d+\.\s*/, ''), el('small', { text: p.answered + ' of 5 answered' })]),
+          el('div', { class: 'pscore', text: p.score + ' / 10' }),
+          el('div', { class: 'bar', role: 'img', 'aria-label': p.score + ' out of 10' }, [el('span', { style: 'width:' + (p.score * 10) + '%' })])
+        ]);
+        prof.appendChild(row);
+      });
+      document.getElementById('gate').textContent = gateText(c);
+      document.getElementById('total').textContent = totalText(c);
+
+      var gaps = document.getElementById('gaps');
+      gaps.textContent = '';
+      var g = gapsList();
+      if (g.length) {
+        gaps.appendChild(el('h3', { text: 'Questions to look at first' }));
+        gaps.appendChild(el('p', { class: 'fine', text: 'These scored 0 or 1. They show where the plan is not yet written down or in place. They are not suggestions for what to do.' }));
+        g.forEach(function (st) {
+          gaps.appendChild(el('p', { class: 'stage-label', text: st.title }));
+          var ul = el('ul');
+          st.items.forEach(function (it) { ul.appendChild(el('li', { text: it.q + ' (' + it.v + ')' })); });
+          gaps.appendChild(ul);
+        });
+      }
+      updatePrintOnly();
+    }
+
+    function updatePrintOnly() {
+      var c = compute();
+      var root = document.getElementById('printReport');
+      root.textContent = '';
+      var date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      root.appendChild(el('p', { class: 'eyebrow', text: 'VBOS Diagnostic Worksheet' }));
+      root.appendChild(el('h1', { text: 'Diagnostic summary' }));
+      var plan = $plan.value.trim();
+      root.appendChild(el('p', { class: 'meta', text: (plan ? plan + ' \u00b7 ' : '') + MODE_LABELS[$mode.value] + ' \u00b7 ' + date }));
+
+      root.appendChild(el('h2', { text: 'Stage profile' }));
+      var t = el('table');
+      t.appendChild(el('tr', null, [el('th', { text: 'Stage' }), el('th', { class: 'sc', text: 'Score' }), el('th', { class: 'sc', text: 'Answered' })]));
+      stages.forEach(function (s, si) {
+        t.appendChild(el('tr', null, [el('td', { text: s.title }), el('td', { class: 'sc', text: c.per[si].score + ' / 10' }), el('td', { class: 'sc', text: c.per[si].answered + ' / 5' })]));
+      });
+      root.appendChild(t);
+      root.appendChild(el('p', { text: gateText(c) }));
+      root.appendChild(el('div', { class: 'total-line', text: totalText(c) }));
+
+      stages.forEach(function (s, si) {
+        var block = el('div', { class: 'stage-block' });
+        block.appendChild(el('h2', { text: s.title + (s.tagline ? ': ' + s.tagline : '') }));
+        var tb = el('table');
+        tb.appendChild(el('tr', null, [el('th', { text: 'Question' }), el('th', { class: 'sc', text: 'Score' })]));
+        s.questions.forEach(function (q, qi) {
+          var a = answers[si][qi];
+          var cell = el('td', null, [q]);
+          if (notes[si][qi].trim()) cell.appendChild(el('div', { style: 'color:#7A6F65;font-style:italic;margin-top:0.15rem;', text: 'Note: ' + notes[si][qi].trim() }));
+          tb.appendChild(el('tr', null, [cell, el('td', { class: 'sc', text: a === null ? '\u2013' : String(a) })]));
+        });
+        block.appendChild(tb);
+        root.appendChild(block);
+      });
+
+      root.appendChild(el('p', { class: 'foot', text: 'Completed by the team on its own plan. A diagnostic score is a starting point for a conversation. It does not predict how a programme will perform. Scoring: 0 not addressed, 1 partly addressed, 2 fully addressed. august152047.in/vbos' }));
+    }
+
+    $mode.addEventListener('change', function () { updateModeNotes(); updatePrintOnly(); });
+    $plan.addEventListener('input', updatePrintOnly);
+    document.getElementById('printBtn').addEventListener('click', function () { updatePrintOnly(); window.print(); });
+    document.getElementById('resetBtn').addEventListener('click', function () {
+      if (window.confirm('Clear all answers and notes on this page?')) { $plan.value = ''; render(); window.scrollTo(0, 0); }
+    });
+
+    fetch(QUESTIONS_URL, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (html) {
+        var s = parseStages(html);
+        if (!s) throw new Error('Unexpected page structure');
+        stages = s;
+        render();
+      })
+      .catch(showError);
+  })();
+  </script>
+</body>
+</html>
