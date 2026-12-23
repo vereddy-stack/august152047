@@ -206,7 +206,21 @@
     .setup input:focus, .setup select:focus, textarea:focus, .btn:focus-visible, summary:focus-visible, .opt input:focus-visible {
       outline: 2px solid var(--teal); outline-offset: 2px;
     }
-    .progress { font-size: 0.85rem; color: var(--stone); margin: 0.6rem 0 0; }
+    html { scroll-behavior: auto; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    .strip { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; background: var(--white); border-bottom: 1px solid #e8e3da; padding: 0.6rem 0; margin: 0.6rem 0 0.4rem; }
+    .strip[hidden] { display: none; }
+    .strip-progress { font-size: 0.85rem; color: var(--stone); font-variant-numeric: tabular-nums; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip { display: inline-flex; align-items: baseline; gap: 0.35rem; font-size: 0.8rem; font-weight: 500; color: var(--navy); text-decoration: none; background: #FFFFFF; border: 1px solid #d8d2c4; border-radius: 999px; padding: 0.2rem 0.7rem; }
+    .chip:hover { border-color: var(--teal); color: var(--teal); }
+    .chip.done { border-color: var(--teal); background: #E8F3F4; }
+    .chip small { font-size: 0.75rem; font-weight: 400; color: var(--stone); font-variant-numeric: tabular-nums; }
+    .stage, #results { scroll-margin-top: 6rem; }
+    .stage h2:focus, #results h2:focus { outline: none; }
+    section p.next-stage { margin: 1.2rem 0 0; font-size: 0.92rem; }
+    .next-stage a { color: var(--teal); text-decoration: none; border-bottom: 1px solid var(--teal); }
+    .next-stage a:hover { color: var(--saffron); border-color: var(--saffron); }
 
     .loading, .load-error { font-size: 1rem; color: var(--stone); font-style: italic; margin: 2rem 0; }
 
@@ -259,12 +273,13 @@
 
     @media (max-width: 560px) {
       .setup { grid-template-columns: 1fr; }
+      .chip .cl { display: none; }
       .profile-row { grid-template-columns: 1fr 6rem; }
     }
 
     @media print {
       @page { margin: 16mm; }
-      .tricolor, nav.top, footer, #intro, #setup, #stages, #results, noscript, main > .eyebrow, main > h1.page-title, main > p.subtitle { display: none !important; }
+      .tricolor, nav.top, footer, #intro, #setup, #stages, #results, .strip, noscript, main > .eyebrow, main > h1.page-title, main > p.subtitle { display: none !important; }
       html, body { background: #FFFFFF; font-size: 10.5pt; line-height: 1.45; }
       main { padding: 0; max-width: none; }
       #printReport { display: block; }
@@ -323,8 +338,12 @@
           </select>
         </div>
       </div>
-      <p class="progress" id="progress" aria-live="polite"></p>
     </section>
+
+    <nav class="strip" id="strip" aria-label="Progress and stages" hidden>
+      <span class="strip-progress" id="progress" aria-live="polite"></span>
+      <span class="chips" id="chips"></span>
+    </nav>
 
     <noscript><p class="load-error">This worksheet needs JavaScript. You can read the stages and questions on <a href="/vbos" class="vbos-link">the VBOS page</a>.</p></noscript>
 
@@ -383,6 +402,24 @@
     var $progress = document.getElementById('progress');
     var $mode = document.getElementById('mode');
     var $plan = document.getElementById('planName');
+    var $strip = document.getElementById('strip');
+    var $chips = document.getElementById('chips');
+    var chipEls = [];
+
+    function goTo(id) {
+      var t = document.getElementById(id);
+      if (!t) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      var h = t.querySelector('h2');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    }
+
+    function navLink(id, text, cls, attrs) {
+      var a = el('a', Object.assign({ href: '#' + id, class: cls || '' }, attrs || {}));
+      a.addEventListener('click', function (e) { e.preventDefault(); goTo(id); });
+      return a;
+    }
 
     function el(tag, attrs, kids) {
       var n = document.createElement(tag);
@@ -458,8 +495,28 @@
           ol.appendChild(el('li', null, [fs]));
         });
         sec.appendChild(ol);
+        var nextP = el('p', { class: 'next-stage' });
+        var nextA = si < stages.length - 1
+          ? navLink('stage-' + (si + 2), '', '')
+          : navLink('results', '', '');
+        nextA.textContent = si < stages.length - 1 ? 'Next: ' + stages[si + 1].title + ' \u2192' : 'See your stage profile \u2192';
+        nextP.appendChild(nextA);
+        sec.appendChild(nextP);
         $stages.appendChild(sec);
       });
+      $chips.textContent = '';
+      chipEls = stages.map(function (s, si) {
+        var a = navLink('stage-' + (si + 1), '', 'chip');
+        a.appendChild(el('span', { class: 'cl', text: 'Stage ' }));
+        a.appendChild(document.createTextNode(String(si + 1)));
+        a.appendChild(el('small', { text: '\u2013' }));
+        $chips.appendChild(a);
+        return a;
+      });
+      var pc = navLink('results', '', 'chip');
+      pc.appendChild(document.createTextNode('Profile'));
+      $chips.appendChild(pc);
+      $strip.hidden = false;
       $results.hidden = false;
       updateModeNotes();
       update();
@@ -511,7 +568,13 @@
 
     function update() {
       var c = compute();
-      $progress.textContent = c.answeredAll + ' of 25 questions answered';
+      $progress.textContent = c.answeredAll + ' of 25 answered';
+      chipEls.forEach(function (a, si) {
+        var p = c.per[si];
+        a.classList.toggle('done', p.answered === 5);
+        a.querySelector('small').textContent = p.answered ? p.score + '/10' : '\u2013';
+        a.setAttribute('aria-label', 'Go to ' + stages[si].title + ': ' + p.score + ' out of 10, ' + p.answered + ' of 5 answered');
+      });
 
       var prof = document.getElementById('profile');
       prof.textContent = '';
