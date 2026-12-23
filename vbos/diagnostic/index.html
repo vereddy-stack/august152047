@@ -664,12 +664,13 @@
       var name = ($plan.value || '').trim();
       document.title = name ? 'VBOS Diagnostic: ' + name : baseTitle;
     }
-    function restoreTitle() { document.title = baseTitle; }
+    // Keep the title in step with the plan name as it is typed, so the PDF file name
+    // and share subject are already right when the print dialog opens.
+    $plan.addEventListener('input', setPrintTitle);
     window.addEventListener('beforeprint', setPrintTitle);
-    window.addEventListener('afterprint', restoreTitle);
-    document.getElementById('printBtn').addEventListener('click', function () { updatePrintOnly(); setPrintTitle(); window.print(); restoreTitle(); });
+    document.getElementById('printBtn').addEventListener('click', function () { updatePrintOnly(); setPrintTitle(); window.print(); });
     document.getElementById('resetBtn').addEventListener('click', function () {
-      if (window.confirm('Clear all answers and notes on this page?')) { $plan.value = ''; $overall.value = ''; render(); window.scrollTo(0, 0); }
+      if (window.confirm('Clear all answers and notes on this page?')) { $plan.value = ''; $overall.value = ''; setPrintTitle(); render(); window.scrollTo(0, 0); }
     });
 
     fetch(QUESTIONS_URL, { cache: 'no-cache' })
