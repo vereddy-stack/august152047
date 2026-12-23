@@ -659,7 +659,15 @@
     $mode.addEventListener('change', function () { updateModeNotes(); updatePrintOnly(); });
     $plan.addEventListener('input', updatePrintOnly);
     $overall.addEventListener('input', updatePrintOnly);
-    document.getElementById('printBtn').addEventListener('click', function () { updatePrintOnly(); window.print(); });
+    var baseTitle = document.title;
+    function setPrintTitle() {
+      var name = ($plan.value || '').trim();
+      document.title = name ? 'VBOS Diagnostic: ' + name : baseTitle;
+    }
+    function restoreTitle() { document.title = baseTitle; }
+    window.addEventListener('beforeprint', setPrintTitle);
+    window.addEventListener('afterprint', restoreTitle);
+    document.getElementById('printBtn').addEventListener('click', function () { updatePrintOnly(); setPrintTitle(); window.print(); restoreTitle(); });
     document.getElementById('resetBtn').addEventListener('click', function () {
       if (window.confirm('Clear all answers and notes on this page?')) { $plan.value = ''; $overall.value = ''; render(); window.scrollTo(0, 0); }
     });
