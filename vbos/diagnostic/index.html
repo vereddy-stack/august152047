@@ -272,7 +272,7 @@
     .btn.secondary { color: var(--teal); background: #FFFFFF; }
     .btn.secondary:hover { color: #FFFFFF; background: var(--teal); }
 
-    #printReport { display: none; }
+    #printReport, #blankSheet { display: none; }
 
     @media (max-width: 560px) {
       .setup { grid-template-columns: 1fr; }
@@ -286,6 +286,35 @@
       html, body { background: #FFFFFF; font-size: 10.5pt; line-height: 1.45; }
       main { padding: 0; max-width: none; }
       #printReport { display: block; }
+
+      body.print-blank #printReport { display: none !important; }
+      body.print-blank #blankSheet { display: block; }
+      #blankSheet .eyebrow { margin-bottom: 0.3rem; }
+      #blankSheet h1 { font-family: 'Cormorant Garamond', serif; font-size: 24pt; font-weight: 600; margin-bottom: 0.3rem; }
+      #blankSheet h2 { font-family: 'Cormorant Garamond', serif; font-size: 16pt; font-weight: 600; color: var(--navy); margin: 0 0 0.2rem; }
+      #blankSheet h3 { font-family: 'Cormorant Garamond', serif; font-size: 13pt; font-weight: 600; color: var(--navy); margin: 1rem 0 0.3rem; }
+      #blankSheet p { font-size: 10pt; margin-bottom: 0.45rem; max-width: none; }
+      #blankSheet .tag { font-style: italic; color: var(--stone); margin-bottom: 0.3rem; }
+      #blankSheet .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.4rem; margin: 0.8rem 0 1rem; }
+      #blankSheet .field { font-size: 9pt; color: var(--teal); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+      #blankSheet .field .line { display: block; border-bottom: 1px solid #8a8174; height: 1.5rem; }
+      #blankSheet .modes { font-size: 10pt; margin: 0.2rem 0 1rem; }
+      #blankSheet .modes span { margin-right: 1.4rem; white-space: nowrap; }
+      #blankSheet .box { display: inline-block; width: 3.6mm; height: 3.6mm; border: 1.2px solid #1b2a41; border-radius: 50%; vertical-align: -0.5mm; margin-right: 1.5mm; }
+      #blankSheet .box.sq { border-radius: 1px; }
+      #blankSheet .stage-sheet { page-break-before: always; }
+      #blankSheet table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; }
+      #blankSheet th, #blankSheet td { text-align: left; vertical-align: top; border-bottom: 1px solid #cfc7b8; padding: 0.3rem 0.4rem; font-size: 10pt; }
+      #blankSheet th { color: var(--teal); font-size: 8.5pt; letter-spacing: 0.06em; text-transform: uppercase; }
+      #blankSheet td.n, #blankSheet th.n { width: 1.6rem; color: var(--stone); }
+      #blankSheet td.pick, #blankSheet th.pick { width: 3.4rem; text-align: center; }
+      #blankSheet td.pick .box { margin-right: 0; width: 5mm; height: 5mm; }
+      #blankSheet tr.notes td { border-bottom: 1px solid #8a8174; height: 3rem; color: var(--stone); font-size: 8.5pt; }
+      #blankSheet tr { page-break-inside: avoid; }
+      #blankSheet .sub { text-align: right; font-weight: 600; margin-top: 0.6rem; }
+      #blankSheet .sub .blank { display: inline-block; width: 2.6rem; border-bottom: 1px solid #1b2a41; margin: 0 0.3rem; }
+      #blankSheet .lines span { display: block; border-bottom: 1px solid #8a8174; height: 1.7rem; }
+      #blankSheet .foot { color: var(--stone); font-size: 9pt; margin-top: 1rem; border-top: 1px solid #cfc7b8; padding-top: 0.5rem; }
       #printReport .eyebrow { margin-bottom: 0.3rem; }
       #printReport h1 { font-family: 'Cormorant Garamond', serif; font-size: 22pt; font-weight: 600; margin-bottom: 0.4rem; }
       #printReport .meta { color: var(--stone); font-size: 10pt; margin-bottom: 0.8rem; }
@@ -320,9 +349,10 @@
       <div class="not-box">
         <p><b>Before you start.</b></p>
         <p><b>Your answers stay on this page.</b> Nothing you type is saved or sent anywhere. When you close or refresh the page it is gone, so print or save the summary as a PDF before you leave.</p>
-        <p><b>How to score.</b> Give each question <b>0</b> (not addressed), <b>1</b> (partly addressed: something exists but is incomplete or informal) or <b>2</b> (fully addressed: clearly and specifically). A note beside each question is optional, but it helps to write down what shows it.</p>
-        <p><b>Before launch and at review.</b> Before launch, Stages 3, 4 and 5 are scored on the design and the commitment written down, not on completed activity. At a review, score what has actually been done. The worksheet is meant to be used more than once.</p>
+        <p data-sheet="1"><b>How to score.</b> Give each question <b>0</b> (not addressed), <b>1</b> (partly addressed: something exists but is incomplete or informal) or <b>2</b> (fully addressed: clearly and specifically). A note beside each question is optional, but it helps to write down what shows it.</p>
+        <p data-sheet="1"><b>Before launch and at review.</b> Before launch, Stages 3, 4 and 5 are scored on the design and the commitment written down, not on completed activity. At a review, score what has actually been done. The worksheet is meant to be used more than once.</p>
         <p><b>Try it with more than one person.</b> If two or three people fill it in separately and then compare, the differences are the useful part of the conversation. See <a href="/vbos" class="vbos-link">the VBOS page</a> for how to use it as a training exercise.</p>
+        <p id="paperNote" hidden><b>Prefer paper?</b> Print a blank worksheet, score it by hand, and use its last page to work out the result. <button type="button" class="btn secondary" id="blankBtn" style="margin-left:0.4rem;">Print a blank worksheet</button></p>
       </div>
     </section>
 
@@ -371,6 +401,7 @@
     </section>
 
     <section id="printReport" aria-hidden="true"></section>
+    <section id="blankSheet" aria-hidden="true"></section>
   </main>
   <footer>august152047.in &middot; &#2330;&#2354;&#2379; August 15, 2047 &trade; &middot; august152047 &trade; &middot; <a href="/contact" style="color:inherit;text-decoration:none;">Contact</a></footer>
 
@@ -614,6 +645,72 @@
       updatePrintOnly();
     }
 
+
+    function bare(t) { return t.replace(/^\d+\.\s*/, ''); }
+    function box(sq) { return el('span', { class: 'box' + (sq ? ' sq' : '') }); }
+    function field(label) { return el('div', { class: 'field' }, [label, el('span', { class: 'line' })]); }
+    function lines(n) { var d = el('div', { class: 'lines' }); for (var i = 0; i < n; i++) d.appendChild(el('span')); return d; }
+
+    // A blank paper copy, built from the same questions as the page, so it is never out of date.
+    function buildBlankSheet() {
+      var root = document.getElementById('blankSheet');
+      root.textContent = '';
+      root.appendChild(el('p', { class: 'eyebrow', text: 'VBOS Diagnostic Worksheet' }));
+      root.appendChild(el('h1', { text: 'Score Your Own Plan' }));
+      root.appendChild(el('p', { class: 'tag', text: 'Five stages, 25 questions. A worksheet for a team to go through for a plan, scheme or programme it knows well.' }));
+      root.appendChild(el('div', { class: 'fields' }, [field('Plan or programme'), field('Date'), field('Completed by')]));
+      root.appendChild(el('div', { class: 'modes' }, [
+        el('span', null, [box(true), 'Before launch']),
+        el('span', null, [box(true), 'At a review']),
+        el('span', null, [box(true), 'Programme already running (mid-course)'])
+      ]));
+      Array.prototype.forEach.call(document.querySelectorAll('#intro [data-sheet]'), function (p) { root.appendChild(p.cloneNode(true)); });
+      root.appendChild(el('p', null, ['Mark one circle for each question. Use the line beneath it to note what document or practice shows the answer. When all five stages are done, use the last page to work out the result. Stages 1 and 2 come first because they are the foundation.']));
+
+      stages.forEach(function (st, si) {
+        var sec = el('div', { class: 'stage-sheet' });
+        sec.appendChild(el('h2', { text: 'Stage ' + (si + 1) + ': ' + bare(st.title) }));
+        if (st.tagline) sec.appendChild(el('p', { class: 'tag', text: st.tagline }));
+        if (st.desc) sec.appendChild(el('p', { text: st.desc }));
+        sec.appendChild(el('p', { class: 'tag', text: '0 not addressed \u00b7 1 partly addressed \u00b7 2 fully addressed' }));
+        var t = el('table');
+        t.appendChild(el('tr', null, [el('th', { class: 'n', text: '#' }), el('th', { text: 'Question' })].concat(OPTIONS.map(function (o) {
+          return el('th', { class: 'pick', text: String(o.v) });
+        }))));
+        st.questions.forEach(function (q, qi) {
+          t.appendChild(el('tr', null, [el('td', { class: 'n', text: (si + 1) + '.' + (qi + 1) }), el('td', { text: q })].concat(OPTIONS.map(function () { return el('td', { class: 'pick' }, [box(false)]); }))));
+          t.appendChild(el('tr', { class: 'notes' }, [el('td'), el('td', { colspan: '4', text: 'Note:' })]));
+        });
+        sec.appendChild(t);
+        var sub = el('p', { class: 'sub' }, ['Stage ' + (si + 1) + ' score (add the five answers): ', el('span', { class: 'blank' }), ' / 10']);
+        sec.appendChild(sub);
+        root.appendChild(sec);
+      });
+
+      var last = el('div', { class: 'stage-sheet' });
+      last.appendChild(el('h2', { text: 'Working out the result' }));
+      last.appendChild(el('p', { class: 'tag', text: 'Read the stage profile before the total.' }));
+      var pt = el('table');
+      pt.appendChild(el('tr', null, [el('th', { text: 'Stage' }), el('th', { class: 'pick', text: 'Score' })]));
+      stages.forEach(function (st, si) {
+        pt.appendChild(el('tr', null, [el('td', { text: (si + 1) + '. ' + bare(st.title) }), el('td', { class: 'pick', style: 'white-space:nowrap;width:6rem;' }, ['\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 / 10'])]));
+      });
+      last.appendChild(pt);
+      last.appendChild(el('h3', { text: 'Stages 1 and 2' }));
+      last.appendChild(el('p', null, [box(true), 'All ten questions in Stages 1 and 2 scored 2: they look complete.']));
+      last.appendChild(el('p', null, [box(true), 'One or more scored 0 or 1: they are still being worked through. They are the foundation, so they are where to begin.']));
+      last.appendChild(el('h3', { text: 'Diagnostic score' }));
+      last.appendChild(el('p', null, ['Once all 25 questions are scored, add the five stage scores: ', el('span', { class: 'blank', style: 'display:inline-block;width:3rem;border-bottom:1px solid #1b2a41;' }), ' / 50']));
+      last.appendChild(el('h3', { text: 'Questions to look at first' }));
+      last.appendChild(el('p', { text: 'List the questions that scored 0 or 1 (stage and question number, for example 2.3). They show where the plan is not yet written down or in place. They are not suggestions for what to do.' }));
+      last.appendChild(lines(3));
+      last.appendChild(el('h3', { text: 'Overall notes' }));
+      last.appendChild(el('p', { text: 'Describe your overall findings, takeaways or next steps.' }));
+      last.appendChild(lines(5));
+      last.appendChild(el('p', { class: 'foot', text: 'Completed by the team on its own plan. A diagnostic score is a starting point for a conversation. It does not predict how a programme will perform. Scoring: 0 not addressed, 1 partly addressed, 2 fully addressed. august152047.in/vbos' }));
+      root.appendChild(last);
+    }
+
     function updatePrintOnly() {
       var c = compute();
       var root = document.getElementById('printReport');
@@ -662,13 +759,22 @@
     var baseTitle = document.title;
     function setPrintTitle() {
       var name = ($plan.value || '').trim();
-      document.title = name ? 'VBOS Diagnostic: ' + name : baseTitle;
+      if (document.body.classList.contains('print-blank')) document.title = 'VBOS Diagnostic Worksheet (blank)';
+      else document.title = name ? 'VBOS Diagnostic: ' + name : baseTitle;
     }
     // Keep the title in step with the plan name as it is typed, so the PDF file name
     // and share subject are already right when the print dialog opens.
     $plan.addEventListener('input', setPrintTitle);
     window.addEventListener('beforeprint', setPrintTitle);
-    document.getElementById('printBtn').addEventListener('click', function () { updatePrintOnly(); setPrintTitle(); window.print(); });
+    window.addEventListener('afterprint', function () { document.body.classList.remove('print-blank'); setPrintTitle(); });
+    document.getElementById('blankBtn').addEventListener('click', function () {
+      buildBlankSheet();
+      document.body.classList.add('print-blank');
+      setPrintTitle();
+      window.print();
+      // Some browsers do not fire afterprint; the class is harmless on screen and is cleared on the next normal print.
+    });
+    document.getElementById('printBtn').addEventListener('click', function () { document.body.classList.remove('print-blank'); updatePrintOnly(); setPrintTitle(); window.print(); });
     document.getElementById('resetBtn').addEventListener('click', function () {
       if (window.confirm('Clear all answers and notes on this page?')) { $plan.value = ''; $overall.value = ''; setPrintTitle(); render(); window.scrollTo(0, 0); }
     });
@@ -680,6 +786,7 @@
         if (!s) throw new Error('Unexpected page structure');
         stages = s;
         render();
+        document.getElementById('paperNote').hidden = false;
       })
       .catch(showError);
   })();
