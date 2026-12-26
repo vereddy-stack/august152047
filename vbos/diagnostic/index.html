@@ -805,9 +805,10 @@
       para([{ t: 'Completed by the team on its own plan. A diagnostic score is a starting point for a conversation. It does not predict how a programme will perform. Scoring: 0 not addressed, 1 partly addressed, 2 fully addressed. august152047.in/vbos', f: 'r' }], 8.5, 11.5, C.stone);
 
       // ---- Footers
+      var printed = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
       pages.forEach(function (pops, i) {
         ops = pops;
-        var f = 'VBOS Diagnostic Worksheet \u00b7 august152047.in/vbos \u00b7 Page ' + (i + 1) + ' of ' + pages.length;
+        var f = 'VBOS Diagnostic Worksheet \u00b7 august152047.in/vbos \u00b7 Printed ' + printed + ' \u00b7 Page ' + (i + 1) + ' of ' + pages.length;
         text(MX, PH - 30, f, 'r', 8, C.stone);
       });
 
