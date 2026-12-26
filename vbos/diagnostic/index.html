@@ -276,7 +276,7 @@
     .paper-note .btn { display: block; margin: 0.7rem 0 0 0; }
     .paper-note[hidden] { display: none; }
 
-    #printReport, #blankSheet { display: none; }
+    #printReport { display: none; }
 
     @media (max-width: 560px) {
       .setup { grid-template-columns: 1fr; }
@@ -291,40 +291,6 @@
       main { padding: 0; max-width: none; }
       #printReport { display: block; }
 
-      body.print-blank #printReport { display: none !important; }
-      body.print-blank #blankSheet { display: block; }
-      #blankSheet .eyebrow { margin-bottom: 0.3rem; }
-      #blankSheet h1 { font-family: 'Cormorant Garamond', serif; font-size: 24pt; font-weight: 600; margin-bottom: 0.3rem; }
-      #blankSheet h2 { font-family: 'Cormorant Garamond', serif; font-size: 16pt; font-weight: 600; color: var(--navy); margin: 0 0 0.2rem; }
-      #blankSheet h3 { font-family: 'Cormorant Garamond', serif; font-size: 13pt; font-weight: 600; color: var(--navy); margin: 1rem 0 0.3rem; }
-      #blankSheet p { font-size: 10pt; margin-bottom: 0.45rem; max-width: none; }
-      #blankSheet .tag { font-style: italic; color: var(--stone); margin-bottom: 0.3rem; }
-      #blankSheet .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.4rem; margin: 0.8rem 0 1rem; }
-      #blankSheet .field { font-size: 9pt; color: var(--teal); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-      #blankSheet .field .line { display: block; border-bottom: 1px solid #8a8174; height: 1.5rem; }
-      #blankSheet .modes { font-size: 10pt; margin: 0.2rem 0 1rem; }
-      #blankSheet .modes span { margin-right: 1.4rem; white-space: nowrap; }
-      #blankSheet .box { display: inline-block; width: 3.6mm; height: 3.6mm; border: 1.2px solid #1b2a41; border-radius: 50%; vertical-align: -0.5mm; margin-right: 1.5mm; }
-      #blankSheet .box.sq { border-radius: 1px; }
-      #blankSheet .stage-sheet { break-before: page; page-break-before: always; }
-      #blankSheet .stage-sheet .brief { font-size: 10.5pt; margin-bottom: 0.5rem; }
-      #blankSheet .stage-sheet .brief b { color: var(--navy); }
-      #blankSheet .stage-sheet .full { font-size: 9pt; color: var(--stone); }
-      #blankSheet ol.steps { margin: 0.2rem 0 0.8rem 1.1rem; padding: 0; }
-      #blankSheet ol.steps li { font-size: 10pt; margin-bottom: 0.3rem; }
-      #blankSheet .overview { font-size: 10.5pt; }
-      #blankSheet table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; }
-      #blankSheet th, #blankSheet td { text-align: left; vertical-align: top; border-bottom: 1px solid #cfc7b8; padding: 0.3rem 0.4rem; font-size: 10pt; }
-      #blankSheet th { color: var(--teal); font-size: 8.5pt; letter-spacing: 0.06em; text-transform: uppercase; }
-      #blankSheet td.n, #blankSheet th.n { width: 1.6rem; color: var(--stone); }
-      #blankSheet td.pick, #blankSheet th.pick { width: 3.4rem; text-align: center; }
-      #blankSheet td.pick .box { margin-right: 0; width: 5mm; height: 5mm; }
-      #blankSheet tr.notes td { border-bottom: 1px solid #8a8174; height: 2.6rem; color: var(--stone); font-size: 8.5pt; }
-      #blankSheet tr { page-break-inside: avoid; }
-      #blankSheet .sub { text-align: right; font-weight: 600; margin-top: 0.6rem; }
-      #blankSheet .sub .blank { display: inline-block; width: 2.6rem; border-bottom: 1px solid #1b2a41; margin: 0 0.3rem; }
-      #blankSheet .lines span { display: block; border-bottom: 1px solid #8a8174; height: 1.5rem; }
-      #blankSheet .foot { color: var(--stone); font-size: 9pt; margin-top: 1rem; border-top: 1px solid #cfc7b8; padding-top: 0.5rem; }
       #printReport .eyebrow { margin-bottom: 0.3rem; }
       #printReport h1 { font-family: 'Cormorant Garamond', serif; font-size: 22pt; font-weight: 600; margin-bottom: 0.4rem; }
       #printReport .meta { color: var(--stone); font-size: 10pt; margin-bottom: 0.8rem; }
@@ -355,7 +321,7 @@
     <p class="subtitle" style="font-style: normal; font-weight: 600; color: var(--navy); font-size: 1.15rem; margin-bottom: 0.9rem;">Five stages, 25 questions, a printable summary.</p>
     <p class="subtitle">A worksheet for a team to go through the VBOS stages for a plan, scheme or programme it knows well. You see the stage profile first, then the diagnostic score, and you can print a summary for a team discussion.</p>
 
-    <p class="paper-note" id="paperNote"><b>Prefer paper?</b> Print a blank worksheet, score it by hand, and use its last page to work out the result. <button type="button" class="btn secondary" id="blankBtn" disabled>Print a blank worksheet</button></p>
+    <p class="paper-note" id="paperNote"><b>Prefer paper?</b> Print a blank worksheet, score it by hand, and use its last page to work out the result. <button type="button" class="btn secondary" id="blankBtn" disabled>Print a blank worksheet (PDF)</button></p>
 
     <section id="intro">
       <div class="not-box">
@@ -412,7 +378,6 @@
     </section>
 
     <section id="printReport" aria-hidden="true"></section>
-    <section id="blankSheet" aria-hidden="true"></section>
   </main>
   <footer>august152047.in &middot; &#2330;&#2354;&#2379; August 15, 2047 &trade; &middot; august152047 &trade; &middot; <a href="/contact" style="color:inherit;text-decoration:none;">Contact</a></footer>
 
@@ -659,9 +624,6 @@
 
 
     function bare(t) { return t.replace(/^\d+\.\s*/, ''); }
-    function box(sq) { return el('span', { class: 'box' + (sq ? ' sq' : '') }); }
-    function field(label) { return el('div', { class: 'field' }, [label, el('span', { class: 'line' })]); }
-    function lines(n) { var d = el('div', { class: 'lines' }); for (var i = 0; i < n; i++) d.appendChild(el('span')); return d; }
 
     var BRIEF = [
       'Before money is spent, the plan says in writing what gap it is closing, for whom, and why the intervention should close it.',
@@ -670,81 +632,225 @@
       'While the programme runs, someone is responsible for learning from implementation. The conditions that would prompt a redesign or a pause are written down, and results reach the people who can act on them.',
       'What the programme learned is written up and kept where whoever designs the next programme will find it, so future programmes start from what is already known.'
     ];
+    var STANDARD = 'The Viksit Bharat Operating System (VBOS) is an institutional learning architecture. It treats schemes and missions as applications that run more reliably when an underlying operating system requires clear problem definition, outcome measures with an officer in charge, evidence before scale, in-flight learning, and retained memory.';
 
-    // A blank paper copy, built from the same questions as the page, so it is never out of date.
-    function buildBlankSheet() {
-      var root = document.getElementById('blankSheet');
-      root.textContent = '';
-      root.appendChild(el('p', { class: 'eyebrow', text: 'VBOS Diagnostic Worksheet' }));
-      root.appendChild(el('h1', { text: 'Score Your Own Plan' }));
-      root.appendChild(el('p', { class: 'tag', text: 'Five stages, 25 questions. A worksheet for a team to go through for a plan, scheme or programme it knows well.' }));
+    // The blank paper worksheet is made as a real PDF, one stage to a page, so it prints the same
+    // way in every browser. It is built from the same questions as this page, so it is never out of date.
+    function buildBlankPdf() {
+      var PW = 595.28, PH = 841.89, MX = 45, TOP = 50, BOT = 56, CW = PW - 2 * MX;
+      var C = { navy: [0.059, 0.161, 0.322], teal: [0.039, 0.494, 0.549], stone: [0.478, 0.435, 0.396], ink: [0.102, 0.078, 0.063], rule: [0.81, 0.78, 0.72], dark: [0.54, 0.51, 0.45], saf: [0.878, 0.482, 0.224] };
+      var FONT = { r: ['F1', ''], b: ['F2', 'bold '], i: ['F3', 'italic '] };
+      var cv = document.createElement('canvas').getContext('2d');
+      function wid(t, f, size) { cv.font = FONT[f][1] + size + 'px Helvetica, Arial, sans-serif'; return cv.measureText(t).width; }
+      var MAP = { '\u2019': '\x92', '\u2018': '\x91', '\u201C': '\x93', '\u201D': '\x94', '\u2013': '\x96', '\u2014': '\x97', '\u00B7': '\xB7', '\u2026': '\x85', '\u00A0': ' ' };
+      function enc(t) {
+        var o = '';
+        for (var i = 0; i < t.length; i++) {
+          var c = MAP[t.charAt(i)] || t.charAt(i);
+          if (c.charCodeAt(0) > 255) c = '?';
+          if (c === '\\' || c === '(' || c === ')') c = '\\' + c;
+          o += c;
+        }
+        return o;
+      }
 
-      root.appendChild(el('h3', { text: 'Overview' }));
-      root.appendChild(el('p', { class: 'overview', text: 'The Viksit Bharat Operating System (VBOS) is an institutional learning architecture. It treats schemes and missions as applications that run more reliably when an underlying operating system requires clear problem definition, outcome measures with an officer in charge, evidence before scale, in-flight learning, and retained memory.' }));
-      root.appendChild(el('p', { class: 'overview', text: 'The five stages: ' + stages.map(function (st, si) { return (si + 1) + '. ' + bare(st.title); }).join('; ') + '.' }));
+      var pages = [], ops, y;
+      function newPage() { ops = []; pages.push(ops); y = TOP; }
+      function col(c, stroke) { return c[0].toFixed(3) + ' ' + c[1].toFixed(3) + ' ' + c[2].toFixed(3) + (stroke ? ' RG' : ' rg'); }
+      function n2(v) { return v.toFixed(2); }
+      function text(x, yt, t, f, size, c) { ops.push('BT ' + col(c) + ' /' + FONT[f][0] + ' ' + size + ' Tf ' + n2(x) + ' ' + n2(PH - yt) + ' Td (' + enc(t) + ') Tj ET'); }
+      function line(x1, y1, x2, y2, w, c) { ops.push(col(c, true) + ' ' + w + ' w ' + n2(x1) + ' ' + n2(PH - y1) + ' m ' + n2(x2) + ' ' + n2(PH - y2) + ' l S'); }
+      function rect(x, yt, w, h, lw, c) { ops.push(col(c, true) + ' ' + lw + ' w ' + n2(x) + ' ' + n2(PH - yt - h) + ' ' + n2(w) + ' ' + n2(h) + ' re S'); }
+      function circle(cx, cyt, r, lw, c) {
+        var k = 0.5523 * r, cy = PH - cyt;
+        ops.push(col(c, true) + ' ' + lw + ' w ' + n2(cx + r) + ' ' + n2(cy) + ' m ' +
+          n2(cx + r) + ' ' + n2(cy + k) + ' ' + n2(cx + k) + ' ' + n2(cy + r) + ' ' + n2(cx) + ' ' + n2(cy + r) + ' c ' +
+          n2(cx - k) + ' ' + n2(cy + r) + ' ' + n2(cx - r) + ' ' + n2(cy + k) + ' ' + n2(cx - r) + ' ' + n2(cy) + ' c ' +
+          n2(cx - r) + ' ' + n2(cy - k) + ' ' + n2(cx - k) + ' ' + n2(cy - r) + ' ' + n2(cx) + ' ' + n2(cy - r) + ' c ' +
+          n2(cx + k) + ' ' + n2(cy - r) + ' ' + n2(cx + r) + ' ' + n2(cy - k) + ' ' + n2(cx + r) + ' ' + n2(cy) + ' c S');
+      }
+      function wrap(tokens, size, width) {
+        var ws = [];
+        tokens.forEach(function (tk) { tk.t.split(/\s+/).forEach(function (w) { if (w) ws.push({ w: w, f: tk.f || 'r' }); }); });
+        var lines = [], cur = [], cw = 0;
+        ws.forEach(function (o) {
+          var w = wid(o.w, o.f, size), sp = wid(' ', o.f, size);
+          if (cur.length && cw + sp + w > width) { lines.push(cur); cur = []; cw = 0; }
+          cw += (cur.length ? sp : 0) + w; cur.push(o);
+        });
+        if (cur.length) lines.push(cur);
+        return lines;
+      }
+      function drawLine(x, yt, ln, size, c) {
+        var cx = x;
+        ln.forEach(function (o, i) { if (i) cx += wid(' ', o.f, size); text(cx, yt, o.w, o.f, size, c); cx += wid(o.w, o.f, size); });
+      }
+      function need(h) { if (y + h > PH - BOT) newPage(); }
+      function para(tokens, size, lead, c, opt) {
+        opt = opt || {};
+        var x = opt.x == null ? MX : opt.x, w = opt.w || CW;
+        wrap(tokens, size, w).forEach(function (ln) { need(lead); drawLine(x, y + size, ln, size, c); y += lead; });
+        y += (opt.after == null ? 4 : opt.after);
+      }
+      function h3(t) { need(40); y += 8; text(MX, y + 12, t, 'b', 12, C.navy); y += 20; }
+      function heading(t) { text(MX, y + 18, t, 'b', 18, C.navy); y += 26; }
+      function checkbox(x, yt, sq) { if (sq) rect(x, yt, 9, 9, 1, C.ink); else circle(x, yt, 6.5, 1, C.ink); }
+      function writeLines(n, gap) { for (var i = 0; i < n; i++) { need(gap); y += gap; line(MX, y, MX + CW, y, 0.6, C.dark); } y += 6; }
 
-      root.appendChild(el('h3', { text: 'How to use this worksheet' }));
-      var ol = el('ol', { class: 'steps' });
+      // ---- Cover
+      newPage();
+      text(MX, y + 8, 'VBOS DIAGNOSTIC WORKSHEET', 'b', 8, C.saf); y += 20;
+      text(MX, y + 24, 'Score Your Own Plan', 'b', 24, C.ink); y += 38;
+      para([{ t: 'Five stages, 25 questions. A worksheet for a team to go through for a plan, scheme or programme it knows well.', f: 'i' }], 10, 14, C.stone, { after: 6 });
+      h3('Overview');
+      para([{ t: STANDARD }], 10.5, 14.5, C.ink, { after: 4 });
+      para([{ t: 'The five stages: ' + stages.map(function (st, si) { return (si + 1) + '. ' + bare(st.title); }).join('; ') + '.' }], 10.5, 14.5, C.ink, { after: 2 });
+      h3('How to use this worksheet');
       [
         'Write the plan, scheme or programme your team knows well, and tick when you are using it.',
         'Go through the five stages in order, one page each. Mark 0, 1 or 2 for every question, and use the line beneath it to note what document or practice shows the answer.',
         'Add the five answers on each stage page for that stage\u2019s score out of 10.',
         'On the last page, copy the five stage scores, check Stages 1 and 2, and add them up for the diagnostic score out of 50.',
         'Talk it over. If two or three people score separately and then compare, the differences are the useful part of the conversation.'
-      ].forEach(function (t) { ol.appendChild(el('li', { text: t })); });
-      root.appendChild(ol);
+      ].forEach(function (t, i) {
+        need(30);
+        text(MX, y + 10, (i + 1) + '.', 'b', 10, C.navy);
+        para([{ t: t }], 10, 13.5, C.ink, { x: MX + 16, w: CW - 16, after: 3 });
+      });
+      y += 6; need(110);
+      var half = CW * 0.6;
+      text(MX, y + 8, 'PLAN OR PROGRAMME', 'b', 8, C.teal); text(MX + half + 20, y + 8, 'DATE', 'b', 8, C.teal);
+      y += 28; line(MX, y, MX + half, y, 0.7, C.dark); line(MX + half + 20, y, MX + CW, y, 0.7, C.dark);
+      y += 12; text(MX, y + 8, 'COMPLETED BY', 'b', 8, C.teal);
+      y += 28; line(MX, y, MX + half, y, 0.7, C.dark);
+      y += 20;
+      var mx = MX;
+      ['Before launch', 'At a review', 'Programme already running (mid-course)'].forEach(function (m) {
+        checkbox(mx, y, true); text(mx + 14, y + 8, m, 'r', 10, C.ink); mx += 14 + wid(m, 'r', 10) + 22;
+      });
+      y += 26;
+      Array.prototype.forEach.call(document.querySelectorAll('#intro [data-sheet]'), function (p) {
+        var b = p.querySelector('b'), label = b ? b.textContent : '', rest = p.textContent.replace(/\s+/g, ' ').trim();
+        if (label && rest.indexOf(label) === 0) rest = rest.slice(label.length);
+        para([{ t: label, f: 'b' }, { t: rest }], 10, 13.5, C.ink, { after: 5 });
+      });
+      para([{ t: 'A diagnostic score is a starting point for a conversation. It does not predict how a programme will perform.', f: 'i' }], 9.5, 13, C.stone);
 
-      root.appendChild(el('div', { class: 'fields' }, [field('Plan or programme'), field('Date'), field('Completed by')]));
-      root.appendChild(el('div', { class: 'modes' }, [
-        el('span', null, [box(true), 'Before launch']),
-        el('span', null, [box(true), 'At a review']),
-        el('span', null, [box(true), 'Programme already running (mid-course)'])
-      ]));
-      Array.prototype.forEach.call(document.querySelectorAll('#intro [data-sheet]'), function (p) { root.appendChild(p.cloneNode(true)); });
-      root.appendChild(el('p', { class: 'tag', text: 'A diagnostic score is a starting point for a conversation. It does not predict how a programme will perform.' }));
-
+      // ---- One page per stage
+      var cx3 = [MX + CW - 100, MX + CW - 60, MX + CW - 20];
+      var qX = MX + 30, qW = (MX + CW - 125) - qX;
       stages.forEach(function (st, si) {
-        var sec = el('div', { class: 'stage-sheet' });
-        sec.appendChild(el('h2', { text: 'Stage ' + (si + 1) + ': ' + bare(st.title) }));
-        if (st.tagline) sec.appendChild(el('p', { class: 'tag', text: st.tagline }));
-        sec.appendChild(el('p', { class: 'brief' }, [el('b', { text: 'In short. ' }), BRIEF[si] || '']));
-        if (st.desc) sec.appendChild(el('p', { class: 'full' }, [el('b', { text: 'What a complete stage includes. ' }), st.desc]));
-        sec.appendChild(el('p', { class: 'tag', text: '0 not addressed \u00b7 1 partly addressed \u00b7 2 fully addressed' }));
-        var t = el('table');
-        t.appendChild(el('tr', null, [el('th', { class: 'n', text: '#' }), el('th', { text: 'Question' })].concat(OPTIONS.map(function (o) {
-          return el('th', { class: 'pick', text: String(o.v) });
-        }))));
+        newPage();
+        heading('Stage ' + (si + 1) + ': ' + bare(st.title));
+        if (st.tagline) { text(MX, y + 10, st.tagline, 'i', 10, C.stone); y += 18; }
+        para([{ t: 'In short.', f: 'b' }, { t: ' ' + BRIEF[si] }], 10.5, 14.5, C.ink, { after: 5 });
+        if (st.desc) para([{ t: 'What a complete stage includes.', f: 'b' }, { t: ' ' + st.desc }], 8.5, 11.5, C.stone, { after: 6 });
+        text(MX, y + 9, '0 not addressed \u00b7 1 partly addressed \u00b7 2 fully addressed', 'i', 9, C.stone); y += 18;
+        text(MX, y + 8, '#', 'b', 8, C.teal); text(qX, y + 8, 'QUESTION', 'b', 8, C.teal);
+        ['0', '1', '2'].forEach(function (d, i) { text(cx3[i] - wid(d, 'b', 8) / 2, y + 8, d, 'b', 8, C.teal); });
+        y += 13; line(MX, y, MX + CW, y, 0.8, C.dark); y += 8;
         st.questions.forEach(function (q, qi) {
-          t.appendChild(el('tr', null, [el('td', { class: 'n', text: (si + 1) + '.' + (qi + 1) }), el('td', { text: q })].concat(OPTIONS.map(function () { return el('td', { class: 'pick' }, [box(false)]); }))));
-          t.appendChild(el('tr', { class: 'notes' }, [el('td'), el('td', { colspan: '4', text: 'Note:' })]));
+          var ls = wrap([{ t: q }], 10.5, qW), h = ls.length * 13.5;
+          need(h + 40);
+          text(MX, y + 10.5, (si + 1) + '.' + (qi + 1), 'r', 10, C.stone);
+          ls.forEach(function (ln, li) { drawLine(qX, y + 10.5 + li * 13.5, ln, 10.5, C.ink); });
+          cx3.forEach(function (cx) { circle(cx, y + 6.5, 6.5, 1, C.ink); });
+          y += h + 6;
+          text(qX, y + 9, 'Note:', 'r', 8.5, C.stone);
+          y += 24; line(qX, y, MX + CW, y, 0.6, C.dark);
+          y += 9;
         });
-        sec.appendChild(t);
-        sec.appendChild(el('p', { class: 'sub' }, ['Stage ' + (si + 1) + ' score (add the five answers): ', el('span', { class: 'blank' }), ' / 10']));
-        root.appendChild(sec);
+        need(30); y += 8;
+        var lab = 'Stage ' + (si + 1) + ' score (add the five answers):', unit = '/ 10';
+        var total = wid(lab, 'b', 10) + 8 + 40 + 6 + wid(unit, 'b', 10), sx = MX + CW - total;
+        text(sx, y + 10, lab, 'b', 10, C.ink);
+        line(sx + wid(lab, 'b', 10) + 8, y + 11, sx + wid(lab, 'b', 10) + 48, y + 11, 0.8, C.ink);
+        text(sx + wid(lab, 'b', 10) + 54, y + 10, unit, 'b', 10, C.ink);
+        y += 20;
       });
 
-      var last = el('div', { class: 'stage-sheet' });
-      last.appendChild(el('h2', { text: 'Working out the result' }));
-      last.appendChild(el('p', { class: 'tag', text: 'Read the stage profile before the total.' }));
-      var pt = el('table');
-      pt.appendChild(el('tr', null, [el('th', { text: 'Stage' }), el('th', { class: 'pick', text: 'Score' })]));
+      // ---- Result page
+      newPage();
+      heading('Working out the result');
+      text(MX, y + 10, 'Read the stage profile before the total.', 'i', 10, C.stone); y += 20;
+      text(MX, y + 8, 'STAGE', 'b', 8, C.teal); text(MX + CW - 60, y + 8, 'SCORE', 'b', 8, C.teal);
+      y += 13; line(MX, y, MX + CW, y, 0.8, C.dark);
       stages.forEach(function (st, si) {
-        pt.appendChild(el('tr', null, [el('td', { text: (si + 1) + '. ' + bare(st.title) }), el('td', { class: 'pick', style: 'white-space:nowrap;width:6rem;' }, ['\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 / 10'])]));
+        y += 22; text(MX, y - 6, (si + 1) + '. ' + bare(st.title), 'r', 10.5, C.ink);
+        line(MX + CW - 62, y - 4, MX + CW - 30, y - 4, 0.8, C.ink);
+        text(MX + CW - 24, y - 6, '/ 10', 'r', 10.5, C.ink);
+        line(MX, y, MX + CW, y, 0.5, C.rule);
       });
-      last.appendChild(pt);
-      last.appendChild(el('h3', { text: 'Stages 1 and 2' }));
-      last.appendChild(el('p', null, [box(true), 'All ten questions in Stages 1 and 2 scored 2: they look complete.']));
-      last.appendChild(el('p', null, [box(true), 'One or more scored 0 or 1: they are still being worked through. They are the foundation, so they are where to begin.']));
-      last.appendChild(el('h3', { text: 'Diagnostic score' }));
-      last.appendChild(el('p', null, ['Once all 25 questions are scored, add the five stage scores: ', el('span', { class: 'blank', style: 'display:inline-block;width:3rem;border-bottom:1px solid #1b2a41;' }), ' / 50']));
-      last.appendChild(el('h3', { text: 'Questions to look at first' }));
-      last.appendChild(el('p', { text: 'List the questions that scored 0 or 1 (stage and question number, for example 2.3). They show where the plan is not yet written down or in place. They are not suggestions for what to do.' }));
-      last.appendChild(lines(3));
-      last.appendChild(el('h3', { text: 'Overall notes' }));
-      last.appendChild(el('p', { text: 'Describe your overall findings, takeaways or next steps.' }));
-      last.appendChild(lines(5));
-      last.appendChild(el('p', { class: 'foot', text: 'Completed by the team on its own plan. A diagnostic score is a starting point for a conversation. It does not predict how a programme will perform. Scoring: 0 not addressed, 1 partly addressed, 2 fully addressed. august152047.in/vbos' }));
-      root.appendChild(last);
+      y += 6;
+      h3('Stages 1 and 2');
+      [['All ten questions in Stages 1 and 2 scored 2: they look complete.'], ['One or more scored 0 or 1: they are still being worked through. They are the foundation, so they are where to begin.']].forEach(function (t) {
+        need(30); checkbox(MX, y + 1, true);
+        para([{ t: t[0] }], 10, 13.5, C.ink, { x: MX + 16, w: CW - 16, after: 4 });
+      });
+      h3('Diagnostic score');
+      para([{ t: 'Once all 25 questions are scored, add the five stage scores.' }], 10, 13.5, C.ink, { after: 6 });
+      need(24);
+      var dl = 'Diagnostic score:';
+      text(MX, y + 10, dl, 'b', 11, C.ink);
+      line(MX + wid(dl, 'b', 11) + 8, y + 11, MX + wid(dl, 'b', 11) + 58, y + 11, 0.8, C.ink);
+      text(MX + wid(dl, 'b', 11) + 64, y + 10, '/ 50', 'b', 11, C.ink);
+      y += 22;
+      h3('Questions to look at first');
+      para([{ t: 'List the questions that scored 0 or 1 (stage and question number, for example 2.3). They show where the plan is not yet written down or in place. They are not suggestions for what to do.' }], 10, 13.5, C.ink, { after: 2 });
+      writeLines(3, 22);
+      h3('Overall notes');
+      para([{ t: 'Describe your overall findings, takeaways or next steps.' }], 10, 13.5, C.ink, { after: 2 });
+      writeLines(5, 22);
+      y += 6;
+      para([{ t: 'Completed by the team on its own plan. A diagnostic score is a starting point for a conversation. It does not predict how a programme will perform. Scoring: 0 not addressed, 1 partly addressed, 2 fully addressed. august152047.in/vbos', f: 'r' }], 8.5, 11.5, C.stone);
+
+      // ---- Footers
+      pages.forEach(function (pops, i) {
+        ops = pops;
+        var f = 'VBOS Diagnostic Worksheet \u00b7 august152047.in/vbos \u00b7 Page ' + (i + 1) + ' of ' + pages.length;
+        text(MX, PH - 30, f, 'r', 8, C.stone);
+      });
+
+      // ---- Assemble the PDF file
+      var bodies = {}, kids = [];
+      bodies[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+      bodies[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+      bodies[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+      bodies[5] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>';
+      bodies[6] = '<< /Title (VBOS Diagnostic Worksheet - blank) /Producer (august152047.in) >>';
+      var last = 6;
+      pages.forEach(function (pops, k) {
+        var cid = 7 + 2 * k, pid = 8 + 2 * k, stream = pops.join('\n');
+        bodies[cid] = '<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream';
+        bodies[pid] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ' + cid + ' 0 R >>';
+        kids.push(pid + ' 0 R'); last = pid;
+      });
+      bodies[2] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>';
+      var out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n', offs = [];
+      for (var n = 1; n <= last; n++) { offs[n] = out.length; out += n + ' 0 obj\n' + bodies[n] + '\nendobj\n'; }
+      var xr = out.length;
+      out += 'xref\n0 ' + (last + 1) + '\n0000000000 65535 f \n';
+      for (var m = 1; m <= last; m++) out += ('0000000000' + offs[m]).slice(-10) + ' 00000 n \n';
+      out += 'trailer\n<< /Size ' + (last + 1) + ' /Root 1 0 R /Info 6 0 R >>\nstartxref\n' + xr + '\n%%EOF';
+      var u = new Uint8Array(out.length);
+      for (var i = 0; i < out.length; i++) u[i] = out.charCodeAt(i) & 255;
+      return u;
+    }
+
+    function openBlankPdf() {
+      var url;
+      try {
+        url = URL.createObjectURL(new Blob([buildBlankPdf()], { type: 'application/pdf' }));
+      } catch (e) {
+        window.alert('The blank worksheet could not be made in this browser. The questions are on the VBOS page.');
+        return;
+      }
+      var w = window.open(url, '_blank');
+      if (!w) {
+        var a = el('a', { href: url, download: 'VBOS-Diagnostic-Worksheet-blank.pdf' });
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      }
+      setTimeout(function () { URL.revokeObjectURL(url); }, 180000);
     }
 
     function updatePrintOnly() {
@@ -795,22 +901,14 @@
     var baseTitle = document.title;
     function setPrintTitle() {
       var name = ($plan.value || '').trim();
-      if (document.body.classList.contains('print-blank')) document.title = 'VBOS Diagnostic Worksheet (blank)';
-      else document.title = name ? 'VBOS Diagnostic: ' + name : baseTitle;
+      document.title = name ? 'VBOS Diagnostic: ' + name : baseTitle;
     }
     // Keep the title in step with the plan name as it is typed, so the PDF file name
     // and share subject are already right when the print dialog opens.
     $plan.addEventListener('input', setPrintTitle);
     window.addEventListener('beforeprint', setPrintTitle);
-    window.addEventListener('afterprint', function () { document.body.classList.remove('print-blank'); setPrintTitle(); });
-    document.getElementById('blankBtn').addEventListener('click', function () {
-      buildBlankSheet();
-      document.body.classList.add('print-blank');
-      setPrintTitle();
-      window.print();
-      // Some browsers do not fire afterprint; the class is harmless on screen and is cleared on the next normal print.
-    });
-    document.getElementById('printBtn').addEventListener('click', function () { document.body.classList.remove('print-blank'); updatePrintOnly(); setPrintTitle(); window.print(); });
+    document.getElementById('blankBtn').addEventListener('click', openBlankPdf);
+    document.getElementById('printBtn').addEventListener('click', function () { updatePrintOnly(); setPrintTitle(); window.print(); });
     document.getElementById('resetBtn').addEventListener('click', function () {
       if (window.confirm('Clear all answers and notes on this page?')) { $plan.value = ''; $overall.value = ''; setPrintTitle(); render(); window.scrollTo(0, 0); }
     });
